@@ -18,9 +18,20 @@ import android.R.attr.content
 import android.os.Message
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.ui.Alignment
+//Liberias para usar textField
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.material.icons.filled.Email
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,75 +45,68 @@ class MainActivity : ComponentActivity() {
 //                        name = "Android", clase = "Desarrollo android",
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
-                    innerPadding ->
-                    Surface (
+                        innerPadding ->
+                    Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
-                    ){
-                    GreetingText(
-                        message = "Hola Mundo",
-                        from = "Jose Luis",
-                        modifier = Modifier.padding()
-                    )
-                        }
+                    ) {
+                        Inicio()
+                    }
                 }
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, clase:String, modifier: Modifier = Modifier) {
-    Column {
-        Text(
-            text = "Hello $name!",
-            modifier = modifier,
-            fontSize = 50.sp
-        )
-        Text(
-            text = "Jose Luis",
-            fontSize = 30.sp
-        )
-
-        Text(
-            text = "Descripcion de Android",
-            fontSize = 30.sp
-        )
-
-        Text(
-            text = "$clase",
-            fontSize = 30.sp
-        )
-    }
-    Column {
-            Text(text = "Hola Mundo")
-            Text(text = "Expresion en Content")
-
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
-    SegundoDiaTheme {
-        Greeting("Android", "Desarrollo android")
-    }
-}
-
-@Composable
-fun GreetingText(message: String, from:String, modifier: Modifier){
-    Column(
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = message,
-            fontSize = 110.sp,
-            lineHeight = 120.sp
-        )
-        Text(
-            text = from,
-            fontSize = 30.sp
-        )
+fun Inicio() {
+    var texto by remember { mutableStateOf("") }
+    var texto2 by remember { mutableStateOf("") }
+    var texto3 by remember { mutableStateOf("") }
+    var texto4 by remember { mutableStateOf("") }
+    var texto5 by remember { mutableStateOf("") }
+    Column() {
+        Row {
+            TextField(
+                value = texto,
+                onValueChange = { nuevoTexto -> texto = nuevoTexto },
+            )
+        }
+        Row {
+            //TextField con Label y Placeholder
+            TextField(
+                value = texto2,
+                onValueChange = { texto2 = it },
+                label = { Text("Nombre") },
+                placeholder = { Text("Escriba su nombre") }
+            )
+        }
+        Row {
+            //Keyboard Options
+            TextField(
+                value = texto3,
+                onValueChange = { it -> texto3 = it },
+                label = { Text("Telefono") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
+            )
+        }
+        Row {
+            OutlinedTextField(
+                value = texto4,
+                label = { Text("Correo") },
+                onValueChange = { texto4 = it },
+            )
+        }
+        Row {
+            //OutlinedTextField con Icono
+            OutlinedTextField(
+                value = texto5,
+                leadingIcon = { Icon(imageVector = Icons.Default.Email , contentDescription = "Email Icon") },
+                onValueChange = { texto5 = it },
+                label = { Text("Correo") },
+                placeholder = { Text("Escriba su correo") }
+            )
+        }
     }
 }
