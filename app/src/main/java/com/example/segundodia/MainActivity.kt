@@ -32,6 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,14 +68,27 @@ fun Inicio() {
     var texto3 by remember { mutableStateOf("") }
     var texto4 by remember { mutableStateOf("") }
     var texto5 by remember { mutableStateOf("") }
-    Column() {
-        Row {
+    Column(
+        modifier = Modifier.
+        fillMaxSize().
+        padding(10.dp, 10.dp, 10.dp, 30.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+        Row (
+            modifier = Modifier.
+            padding(30.dp)
+        ) {
+            //TextField sencillo
             TextField(
                 value = texto,
                 onValueChange = { nuevoTexto -> texto = nuevoTexto },
             )
         }
-        Row {
+        Row (
+            modifier = Modifier.
+            padding(0.dp, 0.dp, 0.dp, 30.dp)
+        ) {
             //TextField con Label y Placeholder
             TextField(
                 value = texto2,
@@ -82,7 +97,10 @@ fun Inicio() {
                 placeholder = { Text("Escriba su nombre") }
             )
         }
-        Row {
+        Row (
+            modifier = Modifier.
+            padding(0.dp, 0.dp, 0.dp, 30.dp)
+        ) {
             //Keyboard Options
             TextField(
                 value = texto3,
@@ -91,14 +109,20 @@ fun Inicio() {
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
             )
         }
-        Row {
+        Row (
+            modifier = Modifier.
+            padding(0.dp, 0.dp, 0.dp, 30.dp)
+        ){
             OutlinedTextField(
                 value = texto4,
                 label = { Text("Correo") },
                 onValueChange = { texto4 = it },
             )
         }
-        Row {
+        Row (
+            modifier = Modifier.
+            padding(0.dp, 0.dp, 0.dp, 30.dp)
+        ){
             //OutlinedTextField con Icono
             OutlinedTextField(
                 value = texto5,
