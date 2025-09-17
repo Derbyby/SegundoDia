@@ -14,11 +14,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
 import com.example.segundodia.components.ActionButton
+import com.example.segundodia.components.MainButton
 import com.example.segundodia.components.Space
 import com.example.segundodia.components.TextView
 import com.example.segundodia.components.TitleBar
-
-private val navigation: Any
 
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -37,5 +36,12 @@ fun ContentHomeView(navigator:NavController){
         horizontalAlignment = Alignment.CenterHorizontally){
         TextView("Home view")
         Space(espacio = 20)
+        MainButton(
+            name = "Detail view",
+            backColor = Color.Red,
+            color = Color.White
+        ) {
+            navigator.navigate("Detailview")
+        }
     }
 }

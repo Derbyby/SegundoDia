@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.navigation.NavController
 import com.example.segundodia.components.MainButton
 import com.example.segundodia.components.Space
 import com.example.segundodia.components.TextView
@@ -25,7 +26,7 @@ import com.example.segundodia.components.TitleBar
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun DetailsView() {
+fun DetailsView(navController: NavController) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
