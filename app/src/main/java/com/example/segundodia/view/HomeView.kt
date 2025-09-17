@@ -1,27 +1,39 @@
 package com.example.segundodia.view
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.navigation.NavController
 import com.example.segundodia.components.ActionButton
+import com.example.segundodia.components.Space
+import com.example.segundodia.components.TextView
 import com.example.segundodia.components.TitleBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun HomeView(){
+fun HomeView(navController: NavController){
     Scaffold(topBar = { CenterAlignedTopAppBar(title={ TitleBar("HomeView")},
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Red))},
         floatingActionButton = { ActionButton()}) {
-        ContentHomeView()
+        ContentHomeView(navController)
     }
 }
 
 @Composable
-fun ContentHomeView(){
-
+fun ContentHomeView(navigator:NavController){
+    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally){
+        TextView("Home view")
+        Space(espacio = 20)
+    }
 }

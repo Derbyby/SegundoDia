@@ -59,6 +59,7 @@ import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 //import androidx.compose.foundation.ui.res.painterResource
 import androidx.compose.ui.graphics.RectangleShape
+import com.example.segundodia.navigation.NavManager
 import com.example.segundodia.view.HomeView
 
 class MainActivity : ComponentActivity() {
@@ -68,7 +69,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             SegundoDiaTheme {
 
-                HomeView()
+                NavManager()
             }
         }
     }
