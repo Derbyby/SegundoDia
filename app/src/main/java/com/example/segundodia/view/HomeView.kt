@@ -18,6 +18,8 @@ import com.example.segundodia.components.Space
 import com.example.segundodia.components.TextView
 import com.example.segundodia.components.TitleBar
 
+private val navigation: Any
+
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
