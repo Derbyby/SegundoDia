@@ -41,7 +41,9 @@ fun DetailsView(navController: NavController) {
                 }
             )
         }
-    ) { }
+    ) {
+        ContentDetailView(navController)
+    }
 }
 
 @Composable
@@ -56,7 +58,7 @@ fun MainIconButton(icon: ImageVector, onClick: () -> Unit) {
 }
 
 @Composable
-fun ContentDetailView(){
+fun ContentDetailView(navController: NavController){
     Column(modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally){
@@ -65,6 +67,8 @@ fun ContentDetailView(){
         TextView(texto = "ID")
         MainButton(name = "Return home",
             backColor = Color.Blue,
-            color = Color.White) { }
+            color = Color.White) {
+            navController.navigate("Home")
+        }
     }
 }
