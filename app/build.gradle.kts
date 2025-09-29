@@ -45,7 +45,7 @@ dependencies {
     //--OnBaording
     implementation("com.google.accompanist:accompanist-pager:0.15.0")
 
-    //--Lottie
+    //--Lottie.
     implementation("com.airbnb.android:lottie-compose:5.2.0")
         
     //--DataStore
