@@ -1,6 +1,5 @@
 package com.example.segundodia.components
 
-import android.widget.TextView
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
@@ -14,24 +13,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun TextView(texto: String){
-    Text(text = texto, fontSize = 40.sp, fontWeight = FontWeight.Bold,
-        color = Color.Black)
+fun TextView(texto:String){
+    Text(text = texto,
+        fontSize = 40.sp,
+        fontWeight = FontWeight.Bold,
+        color = Color.Black,)
 }
 
 @Composable
-fun Space(espacio:Int) {
-    Spacer(modifier = Modifier.height(height = espacio.dp))
+fun Space(espacio:Int){
+    Spacer(modifier = Modifier.height(espacio.dp))
 }
-
 @Composable
 fun MainButton(name:String,backColor:Color,
-               color:Color, onClick:() -> Unit){
+               color: Color,onClick:() -> Unit){
     Button(onClick=onClick,
-        colors = ButtonDefaults.buttonColors(contentColor = color,
+        colors = ButtonDefaults.buttonColors(
+            contentColor = color,
             containerColor = backColor
         )){
-        Text(text=name)
+        Text(text = name)
     }
 }
-
